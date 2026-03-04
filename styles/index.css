@@ -13,7 +13,9 @@ body {
     min-height: 100vh;
 }
 
-/* ========== BOUTONS ========== */
+/* ========================================
+   BOUTONS GLOBAUX
+   ======================================== */
 .btn-white {
     background-color: #fff;
     color: #0f1419;
@@ -31,14 +33,29 @@ body {
     height: 40px;
     transition: background-color 0.2s;
 }
+.btn-white:hover { background-color: #e6e6e6; }
 
-.btn-white:hover {
-    background-color: #e6e6e6;
+.btn-blue {
+    background-color: #1d9bf0;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 10px 20px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    width: 300px;
+    height: 40px;
+    transition: background-color 0.2s;
 }
+.btn-blue:hover { background-color: #1a8cd8; }
 
 .btn-outline {
-    background-color: #fff;
-    color: #0f1419;
+    background-color: transparent;
+    color: #1d9bf0;
     font-weight: 700;
     border-radius: 9999px;
     padding: 10px 20px;
@@ -52,19 +69,17 @@ body {
     height: 40px;
     transition: background-color 0.2s;
 }
+.btn-outline:hover { background-color: rgba(29, 155, 240, 0.1); }
 
-.btn-outline:hover {
-    background-color: #e6e6e6;
-}
-
-/* ========== SÉPARATEUR ========== */
+/* ========================================
+   SÉPARATEUR
+   ======================================== */
 .divider {
     display: flex;
     align-items: center;
     width: 300px;
     gap: 8px;
 }
-
 .divider::before,
 .divider::after {
     content: '';
@@ -73,10 +88,17 @@ body {
     background-color: #2f3336;
 }
 
-/* ========== LOGO X ========== */
-/* Removed fixed size to allow Tailwind responsive utilities to control SVG size */
+/* ========================================
+   LOGO X LANDING
+   ======================================== */
+.x-logo-big {
+    width: 350px;
+    height: 350px;
+}
 
-/* ========== MODAL ========== */
+/* ========================================
+   MODAL GLOBAL
+   ======================================== */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -89,12 +111,10 @@ body {
     pointer-events: none;
     transition: opacity 0.3s;
 }
-
 .modal-overlay.active {
     opacity: 1;
     pointer-events: all;
 }
-
 .modal-content {
     background-color: #000;
     border-radius: 16px;
@@ -107,11 +127,9 @@ body {
     transform: scale(0.95);
     transition: transform 0.3s;
 }
-
 .modal-overlay.active .modal-content {
     transform: scale(1);
 }
-
 .modal-close {
     position: absolute;
     top: 16px;
@@ -128,12 +146,11 @@ body {
     justify-content: center;
     transition: background-color 0.2s;
 }
+.modal-close:hover { background-color: rgba(239, 243, 244, 0.1); }
 
-.modal-close:hover {
-    background-color: rgba(239, 243, 244, 0.1);
-}
-
-/* ========== INPUTS ========== */
+/* ========================================
+   INPUTS
+   ======================================== */
 .input-field {
     width: 100%;
     background-color: #000;
@@ -145,16 +162,12 @@ body {
     outline: none;
     transition: border-color 0.2s;
 }
-
-.input-field:focus {
-    border-color: #1d9bf0;
-}
+.input-field:focus { border-color: #1d9bf0; }
 
 .input-wrapper {
     position: relative;
     width: 100%;
 }
-
 .input-label {
     position: absolute;
     left: 12px;
@@ -165,23 +178,19 @@ body {
     pointer-events: none;
     transition: all 0.2s;
 }
-
 .input-field:focus + .input-label,
 .input-field:not(:placeholder-shown) + .input-label {
     top: 12px;
     font-size: 13px;
     color: #1d9bf0;
 }
-
 .input-field:not(:focus):not(:placeholder-shown) + .input-label {
     color: #71767b;
 }
-
 select.input-field {
     appearance: none;
     cursor: pointer;
 }
-
 .select-wrapper::after {
     content: '▾';
     position: absolute;
@@ -191,8 +200,6 @@ select.input-field {
     color: #71767b;
     pointer-events: none;
 }
-
-/* ========== LABEL FIXE SELECT ========== */
 .label-fixed {
     font-size: 13px;
     top: 12px;
@@ -200,34 +207,24 @@ select.input-field {
     color: #1d9bf0;
 }
 
-/* ========== FOOTER ========== */
+/* ========================================
+   FOOTER LANDING
+   ======================================== */
 .footer-link {
     color: #71767b;
     font-size: 13px;
     text-decoration: none;
     transition: text-decoration 0.2s;
 }
+.footer-link:hover { text-decoration: underline; }
 
-.footer-link:hover {
-    text-decoration: underline;
-}
+/* ========================================
+   DIVERS LANDING / MODAL
+   ======================================== */
+.step-text { color: #71767b; font-size: 15px; }
+.link-blue { color: #1d9bf0; }
+.link-blue:hover { text-decoration: underline; }
 
-/* ========== STEP ========== */
-.step-text {
-    color: #71767b;
-    font-size: 15px;
-}
-
-/* ========== LIEN BLEU ========== */
-.link-blue {
-    color: #1d9bf0;
-}
-
-.link-blue:hover {
-    text-decoration: underline;
-}
-
-/* ========== BOUTON SUIVANT ÉTATS ========== */
 .btn-suivant {
     width: 100%;
     padding: 12px;
@@ -238,24 +235,10 @@ select.input-field {
     border: none;
     cursor: pointer;
 }
+.btn-suivant.disabled { background-color: #536471; color: #000; cursor: not-allowed; }
+.btn-suivant.enabled { background-color: #e7e9ea; color: #0f1419; cursor: pointer; }
+.btn-suivant.enabled:hover { background-color: #d7dbdc; }
 
-.btn-suivant.disabled {
-    background-color: #536471;
-    color: #000;
-    cursor: not-allowed;
-}
-
-.btn-suivant.enabled {
-    background-color: #e7e9ea;
-    color: #0f1419;
-    cursor: pointer;
-}
-
-.btn-suivant.enabled:hover {
-    background-color: #d7dbdc;
-}
-
-/* ========== BOUTON INSCRIRE ========== */
 .btn-inscrire {
     width: 100%;
     padding: 12px;
@@ -268,17 +251,9 @@ select.input-field {
     cursor: pointer;
     transition: all 0.2s;
 }
+.btn-inscrire:hover { background-color: #1a8cd8; }
+.btn-inscrire.loading { opacity: 0.7; cursor: not-allowed; }
 
-.btn-inscrire:hover {
-    background-color: #1a8cd8;
-}
-
-.btn-inscrire.loading {
-    opacity: 0.7;
-    cursor: not-allowed;
-}
-
-/* ========== SUCCÈS ICON ========== */
 .success-icon {
     width: 64px;
     height: 64px;
@@ -288,14 +263,8 @@ select.input-field {
     align-items: center;
     justify-content: center;
 }
+.recap-field { background-color: transparent; border-color: #333; }
 
-/* ========== RECAP INPUT ========== */
-.recap-field {
-    background-color: transparent;
-    border-color: #333;
-}
-
-/* ========== BOUTON RETOUR ========== */
 .btn-retour {
     width: 32px;
     height: 32px;
@@ -308,26 +277,852 @@ select.input-field {
     cursor: pointer;
     transition: background-color 0.2s;
 }
+.btn-retour:hover { background-color: #181818; }
 
-.btn-retour:hover {
-    background-color: #181818;
-}
-
-/* ========== TEXTE LÉGAL ========== */
 .legal-text {
     font-size: 11px;
     color: #71767b;
     max-width: 300px;
     line-height: 16px;
 }
-
 .legal-text-modal {
     font-size: 13px;
     color: #71767b;
     line-height: 20px;
 }
 
-/* ========== HIDDEN ========== */
-.hidden {
-    display: none !important;
+.hidden { display: none !important; }
+
+
+/* ========================================
+   ========================================
+   PAGE FEED — LAYOUT 3 COLONNES
+   ========================================
+   ======================================== */
+
+.feed-container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR GAUCHE
+   ======================================== */
+.sidebar-left {
+    width: 275px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid #2f3336;
+}
+.sidebar-left-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 4px 12px;
+    overflow-y: auto;
+}
+
+/* Logo nav */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    margin-bottom: 4px;
+    transition: background-color 0.2s;
+    text-decoration: none;
+}
+.nav-logo:hover { background-color: rgba(231, 233, 234, 0.1); }
+
+/* Nav items */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border-radius: 9999px;
+    text-decoration: none;
+    color: #e7e9ea;
+    font-size: 20px;
+    font-weight: 400;
+    transition: background-color 0.2s;
+    margin-bottom: 2px;
+    white-space: nowrap;
+}
+.nav-item:hover { background-color: rgba(231, 233, 234, 0.1); }
+.nav-item.active { font-weight: 700; }
+.nav-item.active svg { fill: #e7e9ea; }
+
+/* Bouton Poster sidebar */
+.btn-poster {
+    width: 90%;
+    padding: 14px 0;
+    margin: 16px 0;
+    background-color: #1d9bf0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-poster:hover { background-color: #1a8cd8; }
+
+/* Profil utilisateur en bas */
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 9999px;
+    cursor: pointer;
+    margin-top: auto;
+    margin-bottom: 12px;
+    transition: background-color 0.2s;
+}
+.nav-user:hover { background-color: rgba(231, 233, 234, 0.1); }
+.nav-user-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.nav-user-name {
+    font-size: 15px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nav-user-handle {
+    font-size: 13px;
+    color: #71767b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Avatar cercle */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background-color: #1d9bf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* ========================================
+   FEED CENTRAL
+   ======================================== */
+.feed-main {
+    flex: 1;
+    max-width: 600px;
+    border-right: 1px solid #2f3336;
+    min-height: 100vh;
+}
+
+/* Header tabs */
+.feed-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2f3336;
+}
+.feed-tabs {
+    display: flex;
+}
+.feed-tab {
+    flex: 1;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: #71767b;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s, color 0.2s;
+}
+.feed-tab:hover { background-color: rgba(231, 233, 234, 0.1); }
+.feed-tab.active { font-weight: 700; color: #e7e9ea; }
+.tab-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+.feed-tab.active .tab-indicator { background-color: #1d9bf0; }
+
+/* Zone de composition */
+.compose-box {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid #2f3336;
+}
+.compose-avatar { flex-shrink: 0; }
+.compose-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.compose-input {
+    min-height: 52px;
+    font-size: 20px;
+    color: #e7e9ea;
+    outline: none;
+    padding: 12px 0 4px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+.compose-input:empty::before {
+    content: attr(data-placeholder);
+    color: #71767b;
+    pointer-events: none;
+}
+.compose-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #2f3336;
+}
+.compose-tools {
+    display: flex;
+    gap: 2px;
+}
+.tool-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.tool-btn:hover { background-color: rgba(29, 155, 240, 0.1); }
+
+/* Bouton poster petit */
+.btn-poster-small {
+    padding: 8px 18px;
+    background-color: #1d9bf0;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-poster-small:hover { background-color: #1a8cd8; }
+.btn-poster-small.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn-poster-small.disabled:hover { background-color: #1d9bf0; }
+
+/* Séparateur feed */
+.feed-separator {
+    height: 8px;
+    background-color: #000;
+    border-bottom: 1px solid #2f3336;
+}
+
+/* ========================================
+   TWEET CARD
+   ======================================== */
+.tweet-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #2f3336;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.tweet-card:hover { background-color: rgba(231, 233, 234, 0.03); }
+
+.tweet-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    flex-shrink: 0;
+    user-select: none;
+}
+.tweet-body { flex: 1; min-width: 0; }
+
+.tweet-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+}
+.tweet-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: #e7e9ea;
+    white-space: nowrap;
+}
+.tweet-verified {
+    display: flex;
+    align-items: center;
+}
+.tweet-handle {
+    font-size: 15px;
+    color: #71767b;
+    white-space: nowrap;
+}
+.tweet-time {
+    font-size: 15px;
+    color: #71767b;
+    white-space: nowrap;
+}
+.tweet-dot {
+    color: #71767b;
+    font-size: 15px;
+}
+.tweet-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e7e9ea;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+.tweet-text a {
+    color: #1d9bf0;
+    text-decoration: none;
+}
+.tweet-text a:hover { text-decoration: underline; }
+
+/* Image dans un tweet */
+.tweet-image {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid #2f3336;
+    margin-bottom: 12px;
+    max-height: 510px;
+    object-fit: cover;
+}
+
+/* Actions du tweet */
+.tweet-actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 425px;
+}
+.tweet-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: #71767b;
+    transition: color 0.2s;
+    padding: 0;
+}
+.tweet-action .action-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+/* Hover states */
+.tweet-action.reply:hover { color: #1d9bf0; }
+.tweet-action.reply:hover .action-icon { background-color: rgba(29, 155, 240, 0.1); }
+.tweet-action.reply:hover svg { fill: #1d9bf0; }
+
+.tweet-action.retweet:hover { color: #00ba7c; }
+.tweet-action.retweet:hover .action-icon { background-color: rgba(0, 186, 124, 0.1); }
+.tweet-action.retweet:hover svg { fill: #00ba7c; }
+.tweet-action.retweet.active { color: #00ba7c; }
+.tweet-action.retweet.active svg { fill: #00ba7c; }
+
+.tweet-action.like:hover { color: #f91880; }
+.tweet-action.like:hover .action-icon { background-color: rgba(249, 24, 128, 0.1); }
+.tweet-action.like:hover svg { fill: #f91880; }
+.tweet-action.like.active { color: #f91880; }
+.tweet-action.like.active svg { fill: #f91880; }
+
+.tweet-action.views:hover { color: #1d9bf0; }
+.tweet-action.views:hover .action-icon { background-color: rgba(29, 155, 240, 0.1); }
+.tweet-action.views:hover svg { fill: #1d9bf0; }
+
+.tweet-action.bookmark:hover { color: #1d9bf0; }
+.tweet-action.bookmark:hover .action-icon { background-color: rgba(29, 155, 240, 0.1); }
+.tweet-action.bookmark:hover svg { fill: #1d9bf0; }
+.tweet-action.bookmark.active { color: #1d9bf0; }
+.tweet-action.bookmark.active svg { fill: #1d9bf0; }
+
+/* Animation like */
+@keyframes likePopIn {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.3); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+.tweet-action.like.pop svg { animation: likePopIn 0.35s ease; }
+
+/* ========================================
+   SIDEBAR DROITE
+   ======================================== */
+.sidebar-right {
+    width: 350px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+.sidebar-right-inner {
+    padding: 12px 24px;
+}
+.sidebar-right::-webkit-scrollbar { width: 0; }
+
+/* Recherche */
+.search-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-top: 4px;
+    padding-bottom: 12px;
+    background-color: #000;
+}
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.search-input {
+    width: 100%;
+    background-color: #202327;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 12px 12px 12px 44px;
+    color: #e7e9ea;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s;
+}
+.search-input::placeholder { color: #71767b; }
+.search-input:focus {
+    background-color: #000;
+    border-color: #1d9bf0;
+}
+.search-input:focus + .search-icon,
+.search-input:focus ~ .search-icon { fill: #1d9bf0; }
+
+/* Cards sidebar */
+.sidebar-card {
+    background-color: #16181c;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.card-desc {
+    font-size: 15px;
+    color: #71767b;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+.btn-blue-small {
+    padding: 8px 16px;
+    background-color: #1d9bf0;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-blue-small:hover { background-color: #1a8cd8; }
+.card-show-more {
+    display: block;
+    padding: 16px 0 4px;
+    font-size: 15px;
+    color: #1d9bf0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.card-show-more:hover { text-decoration: underline; }
+
+/* Trend item */
+.trend-item {
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.trend-item + .trend-item { border-top: 1px solid #2f3336; }
+.trend-category {
+    font-size: 13px;
+    color: #71767b;
+    margin-bottom: 2px;
+}
+.trend-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e7e9ea;
+    margin-bottom: 2px;
+}
+.trend-count {
+    font-size: 13px;
+    color: #71767b;
+}
+
+/* Suggestion item */
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+.suggestion-item + .suggestion-item { border-top: 1px solid #2f3336; }
+.suggestion-info {
+    flex: 1;
+    min-width: 0;
+}
+.suggestion-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e7e9ea;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.suggestion-handle {
+    font-size: 13px;
+    color: #71767b;
+    display: block;
+}
+.btn-follow {
+    padding: 6px 16px;
+    background-color: #eff3f4;
+    color: #0f1419;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+.btn-follow:hover { background-color: #d7dbdc; }
+.btn-follow.following {
+    background-color: transparent;
+    color: #e7e9ea;
+    border: 1px solid #536471;
+}
+.btn-follow.following:hover {
+    border-color: #67070f;
+    color: #f4212e;
+    background-color: rgba(244, 33, 46, 0.1);
+}
+
+/* Footer sidebar */
+.sidebar-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 16px 0;
+}
+.sidebar-footer-links a,
+.sidebar-footer-links span {
+    font-size: 13px;
+    color: #71767b;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.sidebar-footer-links a:hover { text-decoration: underline; }
+
+/* ========================================
+   LOADER
+   ======================================== */
+.feed-loader {
+    display: flex;
+    justify-content: center;
+    padding: 32px;
+}
+.spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #2f3336;
+    border-top-color: #1d9bf0;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   MODAL POSTER
+   ======================================== */
+.modal-poster-content {
+    width: 600px;
+    padding: 16px;
+    padding-top: 52px;
+}
+.modal-compose-box {
+    display: flex;
+    gap: 12px;
+}
+.modal-compose-input {
+    min-height: 120px;
+}
+
+/* ========================================
+   MENU POPUP (USER)
+   ======================================== */
+.user-popup {
+    position: fixed;
+    bottom: 80px;
+    width: 250px;
+    background-color: #000;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(255,255,255,0.2);
+    overflow: hidden;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.2s;
+}
+.user-popup.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+}
+.user-popup-item {
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #e7e9ea;
+}
+.user-popup-item:hover { background-color: rgba(231, 233, 234, 0.1); }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1280px) {
+    .sidebar-right { width: 290px; }
+}
+@media (max-width: 1024px) {
+    .sidebar-right { display: none; }
+    .feed-main { max-width: none; }
+}
+@media (max-width: 768px) {
+    .sidebar-left { width: 72px; }
+    .nav-item span { display: none; }
+    .nav-item { justify-content: center; padding: 12px; }
+    .btn-poster {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        font-size: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-poster::after {
+        content: '+';
+        font-size: 28px;
+        font-weight: 400;
+    }
+    .nav-user-info { display: none; }
+    .nav-user svg:last-child { display: none; }
+
+    /* Landing */
+    .left-panel { display: none !important; }
+    .right-panel { padding: 24px 16px !important; }
+    .x-logo-big { width: 200px; height: 200px; }
+}
+
+/* ========================================
+   LOGIN ERROR
+   ======================================== */
+.login-error {
+    display: none;
+    color: #f4212e;
+    font-size: 14px;
+    text-align: center;
+    padding: 8px 0;
+    width: 300px;
+}
+.login-error.visible {
+    display: block;
+}
+
+/* ========================================
+   TOAST / NOTIFICATION
+   ======================================== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background-color: #1d9bf0;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    z-index: 200;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ========================================
+   TWEET DELETE / OWN TWEET
+   ======================================== */
+.tweet-menu-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #71767b;
+    transition: all 0.2s;
+    opacity: 0;
+}
+.tweet-card:hover .tweet-menu-btn { opacity: 1; }
+.tweet-menu-btn:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    color: #1d9bf0;
+}
+.tweet-body {
+    position: relative;
+}
+
+.tweet-dropdown {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background-color: #000;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(255,255,255,0.2);
+    overflow: hidden;
+    z-index: 20;
+    min-width: 200px;
+}
+.tweet-dropdown-item {
+    padding: 16px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background-color 0.2s;
+    color: #f4212e;
+    font-weight: 700;
+}
+.tweet-dropdown-item:hover {
+    background-color: rgba(231, 233, 234, 0.1);
+}
+
+/* ========================================
+   FEED EMPTY STATE
+   ======================================== */
+.feed-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+}
+.feed-empty h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.feed-empty p {
+    font-size: 15px;
+    color: #71767b;
+    line-height: 1.4;
+}
+
+/* ========================================
+   API STATUS INDICATOR
+   ======================================== */
+.api-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #71767b;
+    border-bottom: 1px solid #2f3336;
+}
+.api-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #f4212e;
+}
+.api-dot.connected {
+    background-color: #00ba7c;
 }
