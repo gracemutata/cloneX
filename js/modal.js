@@ -1,14 +1,3 @@
-// =============================================
-//  modal.js — Gestion des modals (pop-ups)
-//  Ouvrir, fermer, overlay, touche Escape
-//  Dépend de : aucun autre module JS
-// =============================================
-
-
-// ==========================================
-//  RÉFÉRENCES DOM — Modals
-// ==========================================
-
 /** Modal d'inscription (3 étapes) */
 const modalInscription = document.getElementById('modal-inscription');
 
@@ -17,12 +6,6 @@ const modalConnexion = document.getElementById('modal-connexion');
 
 /** Modal "Poster un tweet" (depuis la sidebar) */
 const modalPoster = document.getElementById('modal-poster');
-
-
-// ==========================================
-//  FONCTIONS D'OUVERTURE / FERMETURE
-// ==========================================
-
 /**
  * Ouvre une modal en ajoutant la classe 'active'
  * Bloque le scroll de la page en arrière-plan
@@ -42,12 +25,6 @@ function closeModal(modal) {
     modal.classList.remove('active');
     document.body.style.overflow = '';
 }
-
-
-// ==========================================
-//  ÉVÉNEMENTS — Boutons de fermeture (✕)
-// ==========================================
-
 /** Bouton ✕ de la modal inscription */
 document.getElementById('modal-close-inscription').addEventListener('click', () => {
     closeModal(modalInscription);
@@ -63,12 +40,7 @@ document.getElementById('modal-close-poster').addEventListener('click', () => {
     closeModal(modalPoster);
 });
 
-
-// ==========================================
-//  ÉVÉNEMENTS — Clic sur l'overlay (fond gris)
 //  Ferme la modal quand on clique en dehors du contenu
-// ==========================================
-
 [modalInscription, modalConnexion, modalPoster].forEach(modal => {
     modal.addEventListener('click', (e) => {
         // Vérifier que le clic est sur l'overlay et non sur le contenu
@@ -77,13 +49,7 @@ document.getElementById('modal-close-poster').addEventListener('click', () => {
         }
     });
 });
-
-
-// ==========================================
-//  ÉVÉNEMENT — Touche Escape
 //  Ferme toutes les modals ouvertes + popups
-// ==========================================
-
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeModal(modalInscription);

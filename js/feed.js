@@ -1,24 +1,6 @@
-// =============================================
-//  feed.js — Page Feed (après connexion)
-//  Navigation vers le feed, chargement des données,
-//  tendances (statiques), suggestions (API)
-//  Dépend de : state.js, api.js, utils.js, tweet.js
-// =============================================
-
-
-// ==========================================
-//  RÉFÉRENCE DOM — Page feed
-// ==========================================
-
 /** Container principal de la page feed */
 const feedPage = document.getElementById('feed-page');
-
-
-// ==========================================
 //  DONNÉES STATIQUES — Tendances
-//  Dans un vrai projet, cela viendrait d'une API
-// ==========================================
-
 const trendsData = [
     { category: 'Technologie · Tendance', name: '#IntelligenceArtificielle', count: '125K posts' },
     { category: 'Sport · Tendance', name: 'Paris Saint-Germain', count: '89,4K posts' },
@@ -26,12 +8,6 @@ const trendsData = [
     { category: 'Divertissement · Tendance', name: 'Festival de Cannes', count: '45,1K posts' },
     { category: 'Tendance en France', name: '#Emploi', count: '34,8K posts' }
 ];
-
-
-// ==========================================
-//  NAVIGATION — Aller au feed après connexion/inscription
-// ==========================================
-
 /**
  * Bascule de la page landing vers la page feed
  * Met à jour l'UI, charge les données via l'API
@@ -59,13 +35,6 @@ async function navigateToFeed() {
     // Charger les suggestions d'utilisateurs depuis l'API
     await loadSuggestions();
 }
-
-
-// ==========================================
-//  MISE À JOUR DES INFOS UTILISATEUR
-//  Met à jour le nom, le handle et l'avatar dans toute l'interface
-// ==========================================
-
 /**
  * Met à jour les éléments affichant l'info de l'utilisateur connecté
  * - Sidebar : nom, handle, avatar
@@ -87,13 +56,6 @@ function updateUserInfo() {
     document.getElementById('compose-avatar').textContent = initials;
     document.getElementById('modal-compose-avatar').textContent = initials;
 }
-
-
-// ==========================================
-//  CHARGEMENT DU FEED — GET /tweets + GET /users
-//  Récupère tous les tweets et utilisateurs
-// ==========================================
-
 /**
  * Charge les tweets depuis l'API et met à jour le cache utilisateurs
  * Affiche un loader pendant le chargement
@@ -132,12 +94,6 @@ async function loadFeed() {
     // Masquer le loader
     loader.style.display = 'none';
 }
-
-
-// ==========================================
-//  RENDU DES TENDANCES — Sidebar droite
-// ==========================================
-
 /**
  * Affiche les tendances dans la sidebar droite
  * Chaque tendance contient : catégorie, nom, nombre de posts
@@ -157,13 +113,6 @@ function renderTrends() {
         container.appendChild(item);
     });
 }
-
-
-// ==========================================
-//  CHARGEMENT DES SUGGESTIONS — GET /users
-//  Affiche des profils à suivre dans la sidebar droite
-// ==========================================
-
 /**
  * Charge les suggestions d'utilisateurs depuis l'API
  * Exclut l'utilisateur courant, affiche max 3 profils
@@ -199,12 +148,6 @@ async function loadSuggestions() {
 
     renderSuggestions(suggestionsUsers);
 }
-
-
-// ==========================================
-//  RENDU DES SUGGESTIONS
-// ==========================================
-
 /**
  * Affiche les suggestions d'utilisateurs dans le DOM
  * Chaque suggestion contient : avatar, nom, handle, bouton "Suivre"

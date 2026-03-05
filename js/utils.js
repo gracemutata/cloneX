@@ -1,14 +1,3 @@
-// =============================================
-//  utils.js — Fonctions utilitaires
-//  Helpers réutilisables dans toute l'application
-//  Aucune dépendance externe
-// =============================================
-
-
-// ==========================================
-//  FORMATAGE DES NOMBRES
-// ==========================================
-
 /**
  * Formate un nombre pour l'affichage compact (style Twitter)
  * Ex: 1500 → "1.5 k", 1200000 → "1.2 M"
@@ -21,17 +10,9 @@ function formatNumber(num) {
     if (num >= 1000) return (num / 1000).toFixed(1).replace('.0', '') + ' k';
     return num.toString();
 }
-
-
-// ==========================================
-//  FORMATAGE DU TEMPS RELATIF
-// ==========================================
-
 /**
  * Convertit une date ISO en temps relatif (style Twitter)
  * Ex: "à l'instant", "5 min", "3 h", "2 j", "15 janv."
- * @param {string} dateStr - La date en format ISO 8601
- * @returns {string} Le temps relatif formaté
  */
 function timeAgo(dateStr) {
     if (!dateStr) return '';
@@ -55,19 +36,6 @@ function timeAgo(dateStr) {
     return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
-
-// ==========================================
-//  FORMATAGE DU TEXTE DES TWEETS
-// ==========================================
-
-/**
- * Formate le contenu d'un tweet pour l'affichage HTML
- * - Hashtags (#mot) → liens bleus cliquables
- * - Mentions (@user) → liens bleus cliquables
- * - Sauts de ligne → <br>
- * @param {string} text - Le texte brut du tweet
- * @returns {string} Le HTML formaté
- */
 function formatTweetText(text) {
     if (!text) return '';
 
@@ -82,18 +50,6 @@ function formatTweetText(text) {
 
     return text;
 }
-
-
-// ==========================================
-//  GÉNÉRATION DE COULEUR À PARTIR D'UNE CHAÎNE
-// ==========================================
-
-/**
- * Génère une couleur cohérente à partir d'un nom/username
- * Utilisé pour les avatars (chaque utilisateur a toujours la même couleur)
- * @param {string} str - La chaîne source (username, name, etc.)
- * @returns {string} Un code couleur hex (#RRGGBB)
- */
 function stringToColor(str) {
     if (!str) return '#1d9bf0';
 
@@ -112,17 +68,6 @@ function stringToColor(str) {
     return colors[Math.abs(hash) % colors.length];
 }
 
-
-// ==========================================
-//  TOAST / NOTIFICATION ÉPHÉMÈRE
-// ==========================================
-
-/**
- * Affiche un message toast en bas de l'écran
- * Disparaît automatiquement après 3 secondes
- * Un seul toast visible à la fois (le précédent est supprimé)
- * @param {string} message - Le texte à afficher
- */
 function showToast(message) {
     // Supprimer le toast existant s'il y en a un
     const existing = document.querySelector('.toast');

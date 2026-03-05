@@ -443,11 +443,6 @@ btnModalPoster.addEventListener('click', async () => {
     closeModal(modalPoster);
 });
 
-
-// ==========================================
-//  ENVOI D'UN TWEET — POST /tweets
-// ==========================================
-
 /**
  * Crée et publie un nouveau tweet
  * Envoie les données à l'API puis met à jour le DOM
